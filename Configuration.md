@@ -2,7 +2,7 @@ upscaledb-mysql supports several configuration options. They can be set by speci
 
 ## `CREATE TABLE ... COMMENT`
 
-Here's an example how to specify options:
+This snippet demonstrates how to specify options in a `CREATE TABLE` statement:
 
     mysql> CREATE TABLE t1 (
      >     c1 INT NOT NULL AUTO_INCREMENT PRIMARY KEY,
@@ -38,5 +38,5 @@ Here is a list of supported options.
   - `file_size_limit`: Specifies a file size limit for the table data, in bytes. Disabled by default
   - `enable_server`: Enables the remote server for this table. The table then can be accessed through upscaledb's native API. Values: `true`, `false`. Default: `false`
   - `server_port`: Specifies the server port; Values: numerical values, i.e. `54123`
-  - `enable_compression`: Enables compression for the serializied row data. Values: `zlib`, `snappy`, `lzf`, `none`. Default: `none`. **Only for `CREATE TABLE ... COMMENT`**; will be ignored if it's only set in the configuration file!
-  - `page_size`: Sets the Btree page size. Values: `1024` or a multiple of `2048`. Default: `16384` (16kb). **Only for `CREATE TABLE ... COMMENT`**; will be ignored if it's only set in the configuration file!
+  - `enable_compression`: Enables compression for the serializied row data. Values: `zlib`, `snappy`, `lzf`, `none`. Default: `none`. **Only for `CREATE TABLE ... COMMENT`**
+  - `page_size`: Sets the Btree page size. Values: `1024` or a multiple of `2048`. Default: `16384` (16kb). **Only for `CREATE TABLE ... COMMENT`**
