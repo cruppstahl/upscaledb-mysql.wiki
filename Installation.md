@@ -16,6 +16,7 @@ Afterwards, upscaledb 2.2.1 can be downloaded and compiled by following these st
     git clone https://github.com/cruppstahl/upscaledb.git
     cd upscaledb
     git checkout topic/2.2.1
+    sh bootstrap.sh
     ./configure
     make -j 5 && sudo make install
 
@@ -23,7 +24,7 @@ Make sure to check the output of `configure` for any errors.
 
 ## Compile and install MySQL server
 
-MySQL server sources are hosted on Github. The following commands check out the sources and compile version 5.7.12 (newer versions might also work, but were not tested).
+MySQL server sources are hosted on GitHub. The following commands check out the sources and compile version 5.7.12 (newer versions might also work, but were not tested).
 
     git clone https://github.com/mysql/mysql-server.git
     cd mysql-server
@@ -33,7 +34,7 @@ Now copy the `storage/upscaledb` copy from the upscaledb-mysql repository into t
 
     cp -r ~/upscaledb-mysql/storage/upscaledb ~/mysql-server/storage
 
-Now build the MySql server; this will include the upscaledb storage engine.
+Then build the MySql server; this will include the upscaledb storage engine.
 
     cd ~/mysql-server
     cmake -DCMAKE_BUILD_TYPE=Release
@@ -41,7 +42,7 @@ Now build the MySql server; this will include the upscaledb storage engine.
 
 Now you can either install MySQL on your system, or you copy the storage engine plugin to your existing MySQL installation directory. 
 
-Option 1: Install MySQL and start it:
+Option 1: Install MySQL and start it (you might want to start it with different options, and a different `datadir`):
 
     sudo make install
     cd /usr/local/mysql/bin
